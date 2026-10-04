@@ -137,3 +137,15 @@ under Wine for Direct3D, DirectWrite, all 16 shader entries, bytecode allocation
 reuse, and fresh-device initialization. Both Windows binaries passed manifest,
 embedded shader/compiler, and static CRT inspection. Wine validation confirms
 these paths execute; it does not establish native Windows UI performance.
+
+## Version 0.1.12 — supplied app icon
+
+The supplied transparent PNG is retained unchanged and converted to a Windows
+ICO with 16, 20, 24, 32, 40, 48, 64, 96, 128, and 256 pixel images. Icon group 1
+is embedded into both release executables; GPUI window/taskbar icons and the
+tray load that resource. The tray keeps a system-icon fallback if loading fails.
+
+The Windows MSVC release build, Linux check, application Clippy, and format
+check passed. PE inspection confirms every embedded icon payload matches the
+ICO byte-for-byte and retains the Common Controls v6 manifest, embedded shader
+path, and static CRT. The release graphics diagnostic passed under Wine.
