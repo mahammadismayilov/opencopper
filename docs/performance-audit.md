@@ -2,14 +2,35 @@
 
 Five GPT-6 Luna agents, each using high reasoning, independently inspected
 font/application startup, shaders/Direct3D, UI/store work, native integration,
-and memory/build overhead. This was a read-only audit; the candidates below
-have not been implemented in this release.
+and memory/build overhead. The initial audit was read-only. The implementation status below records the
+first changes applied after that audit.
 
 The agents inspected source, build metadata, and the existing Windows binary.
 There are no native Windows startup, working-set, frame-time, or CPU measurements
 from this audit. Linux software rendering and Wine cannot establish timings on
 the user's Intel UHD Graphics machine. Operation counts and complexity below
 describe the code, not measured speed improvements.
+
+## Applied changes
+
+- Renderer and emoji bytecode is cached by shader module/target in this process.
+  Opening more windows and recreating devices reuse owned immutable bytecode;
+  device-specific shader objects are still created for each device. Failed
+  compilations are not cached. This does not remove first-launch compilation.
+- Adapter selection retains the successfully validated Direct3D device and
+  context, eliminating the second creation for the selected adapter while
+  keeping the enumeration and feature checks.
+- Matching notes are grouped by section in one pass using indices, preserving
+  section and note order. Rendering clones each matching note once, rather than
+  cloning the entire match set and then cloning each row again.
+- Animation cleanup builds a set of live note IDs once. Membership checks are
+  constant-time on average, replacing the nested full-note scans.
+
+The graphics diagnostic checks cache pointer reuse for all 16 shaders and
+repeats initialization against a newly created device. These changes reduce
+known repeated work; no native Windows startup or frame-time improvement is
+claimed without measurements. Viewport virtualization, off-thread persistence,
+search caching, and event-driven native dispatch remain follow-up work.
 
 ## Prioritized candidates
 

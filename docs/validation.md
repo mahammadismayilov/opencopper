@@ -116,3 +116,24 @@ screenshots of a verified Windows desktop.
 
 SQLite, shortcut remapping/timing UI, Ctrl+K section switching, and drag
 ordering remain later milestones in the technical spec.
+
+## Performance changes after the initial repository push
+
+The following checks passed on the optimization changes: Linux unit tests
+(9 model/native tests and 1 sketch test), application Clippy with warnings
+denied, the Linux build, and 23 actual desktop assertions (9 note/workflow,
+8 settings, and 6 window-control checks). Search, selected-note copying, merge,
+completion, sketch PNG attachments, persistence, settings ownership, and
+window movement/control behavior were exercised with disposable data.
+
+The Windows graphics diagnostic now checks that all 16 shader bytecode entries
+reuse their backing allocation and runs initialization twice in one process
+with separate Direct3D devices. See the performance audit for implemented
+changes and the remaining candidates; desktop timings on native Windows have
+not been measured.
+
+The optimized Windows MSVC build passed. Its standalone graphics check passed
+under Wine for Direct3D, DirectWrite, all 16 shader entries, bytecode allocation
+reuse, and fresh-device initialization. Both Windows binaries passed manifest,
+embedded shader/compiler, and static CRT inspection. Wine validation confirms
+these paths execute; it does not establish native Windows UI performance.
