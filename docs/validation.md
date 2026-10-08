@@ -149,3 +149,19 @@ The Windows MSVC release build, Linux check, application Clippy, and format
 check passed. PE inspection confirms every embedded icon payload matches the
 ICO byte-for-byte and retains the Common Controls v6 manifest, embedded shader
 path, and static CRT. The release graphics diagnostic passed under Wine.
+
+## Version 0.1.13 — full notes and multiline composer
+
+Notes display their complete text by default; Collapse remains available in the
+context menu. Note rows and the composer do not shrink to fit a crowded flex
+layout. The composer grows from one to eight lines, then scrolls. Ctrl+Home,
+Ctrl+End, and their Shift selection variants are bound for Windows/Linux input.
+
+Three actual X11 multiline checks passed: typing twelve lines with Enter,
+navigating to the first and last draft lines, and displaying all twelve saved
+lines without Expand while verifying exact stored text. Screenshot/OCR checks
+verify the actual display. The nine existing note, search, clipboard, merge,
+completion, sketch, and restart checks passed. Linux build, application Clippy,
+formatting, the Windows MSVC release build, and executable manifest/icon
+inspection passed. These UI checks ran on Linux; native Windows UI behavior
+still requires checking the packaged app on Windows.
