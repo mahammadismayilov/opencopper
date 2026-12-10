@@ -30,6 +30,13 @@ Motion polish done: toolbar always-mounted height/opacity wrapper (180ms
 ease-out curve), sketch panel offset+fade presence transition, note-card
 selection/layout frame_motion with mount-gated entrance fade (no re-fade
 on search filtering), all gated on Native::animations_enabled().
+**Cutover executed (0.2.0):** workspace promotion (`apps/opencopper` app +
+root lib crate), GPUI/vendor/graphics-check/smoke scripts deleted,
+icon+manifest embedding merged into the app build.rs with /STACK,
+packaging scripts updated (headless-snap package test), docs/licenses
+refreshed, release package verified end-to-end under pwsh (manifest check,
+static-CRT dependents). Remaining: quiet-desktop rerun of the interactive
+windows-panel/windows-capture suites before release tagging.
 Target framework: [anomalyco/rune](https://github.com/anomalyco/rune) — the native GPU-rendered
 Rust UI framework by the OpenCode (Anomaly) team. Not to be confused with
 `anomalyco/opencode-rune`, the OpenCode desktop app rewritten on Rune (a client swap would

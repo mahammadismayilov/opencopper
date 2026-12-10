@@ -1,5 +1,14 @@
 # Windows window edge
 
+> **Superseded by the Rune cutover (0.2.0).** The GPUI-era analysis below is
+> kept as history. The current app draws on Rune's transparent custom-titlebar
+> frame (`Titlebar::controls(false)`: invisible resize borders, Aero Snap, and
+> the Alt+Space system menu retained; caption buttons drawn by the app and
+> driven through the raw HWND via `Native::window_action`). The visible
+> silhouette is the root element's 8-DIP radius (Win11 default; square when
+> maximized) with `clip_rounded` and a 0.5pt border snapped to device pixels;
+> no GDI region is involved. Inner surfaces use the same 8-DIP family.
+
 Version 0.1.9 removes `CreateRoundRectRgn` / `SetWindowRgn` from the app.
 The previous two-pixel region expansion was an attempted workaround, and
 the user still reported jagged edges at 150% or higher display scaling.
