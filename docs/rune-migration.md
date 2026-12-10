@@ -7,8 +7,17 @@ machine. Phase 1 complete headlessly: shell with custom titlebar
 (`Titlebar::controls(false)`), caption buttons driving the real HWND via
 `Native::window_action`, read-only notes from the untouched `Store`
 (path dependency, `default-features = false`), snapshot matching
-`docs/screenshot.png` composition. Phase 1 interactive checks (resize edges,
-Aero Snap, shadow, drag, close-hides) and Phases 2–3 are still pending.
+`docs/screenshot.png` composition. Phase 2 complete: `TextEdit` composer
+(`auto_grow(1, 8)`, Ctrl+Enter submit, Ctrl+Home/End verified headlessly),
+search with live `visible()` filtering, rune-kit Markdown notes, keyboard
+routing (capture + fallback), 6 unit tests, scripted-drive persistence —
+all verified. Two spike findings worth keeping: (1) `gpu-allocator`'s wide
+`windows` range can re-resolve to 0.61.3 vs wgpu-hal's 0.62.2 and break the
+build — fixed with a `windows = "=0.62.2"` anchor dep + one lock edge;
+(2) rune-kit inline-code rendering recurses past Windows' 1 MB main-thread
+stack in debug builds — fixed with `/STACK:67108864` in `build.rs`.
+Phase 1 interactive checks (resize edges, Aero Snap, shadow, drag) and
+Phase 3 (menus, sketch, settings window, motion) are still pending.
 Target framework: [anomalyco/rune](https://github.com/anomalyco/rune) — the native GPU-rendered
 Rust UI framework by the OpenCode (Anomaly) team. Not to be confused with
 `anomalyco/opencode-rune`, the OpenCode desktop app rewritten on Rune (a client swap would
