@@ -26,7 +26,10 @@ interactive `windows-panel`/`windows-capture` suites flaked only on
 foreground-window contention under an actively-used desktop (panel core
 asserts pass, then foreground-wait timeout; capture source-changed guard);
 rerun both from an interactive shell on a quiet desktop before cutover.
-Motion transitions (180ms toolbar/sketch) remain instant-swap polish.
+Motion polish done: toolbar always-mounted height/opacity wrapper (180ms
+ease-out curve), sketch panel offset+fade presence transition, note-card
+selection/layout frame_motion with mount-gated entrance fade (no re-fade
+on search filtering), all gated on Native::animations_enabled().
 Target framework: [anomalyco/rune](https://github.com/anomalyco/rune) — the native GPU-rendered
 Rust UI framework by the OpenCode (Anomaly) team. Not to be confused with
 `anomalyco/opencode-rune`, the OpenCode desktop app rewritten on Rune (a client swap would
