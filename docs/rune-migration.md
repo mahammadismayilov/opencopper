@@ -16,8 +16,17 @@ all verified. Two spike findings worth keeping: (1) `gpu-allocator`'s wide
 build — fixed with a `windows = "=0.62.2"` anchor dep + one lock edge;
 (2) rune-kit inline-code rendering recurses past Windows' 1 MB main-thread
 stack in debug builds — fixed with `/STACK:67108864` in `build.rs`.
-Phase 1 interactive checks (resize edges, Aero Snap, shadow, drag) and
-Phase 3 (menus, sketch, settings window, motion) are still pending.
+Phase 1 interactive checks (resize edges, Aero Snap, shadow, drag) still
+pending. Phase 3 code complete: context menus (header/note, Move-to submenu,
+disabled Merge), sketch panel (drag drawing, PNG attach, copy-image), settings
+shared window (live toggles, backup export/import, open data folder),
+new-section row, attachment open. Verified: 10/10 spike unit tests,
+sketch/settings snapshots, standalone-zip extraction run. NOT verified:
+interactive `windows-panel`/`windows-capture` suites flaked only on
+foreground-window contention under an actively-used desktop (panel core
+asserts pass, then foreground-wait timeout; capture source-changed guard);
+rerun both from an interactive shell on a quiet desktop before cutover.
+Motion transitions (180ms toolbar/sketch) remain instant-swap polish.
 Target framework: [anomalyco/rune](https://github.com/anomalyco/rune) — the native GPU-rendered
 Rust UI framework by the OpenCode (Anomaly) team. Not to be confused with
 `anomalyco/opencode-rune`, the OpenCode desktop app rewritten on Rune (a client swap would
